@@ -6,9 +6,10 @@ by a previous qsiparc run, then concatenates them across subjects and sessions.
 Output layout (written by the ``aggregate`` CLI command)::
 
     <out_dir>/
-        atlas-<name>/
-            atlas-<name>_workflow-<wf>_param-<scalar>_diffmap.tsv
-            atlas-<name>_desc-<measure>_connmatrix.tsv
+        dwi/
+            atlas-<name>/
+                atlas-<name>_workflow-<wf>_param-<scalar>_diffmap.tsv
+                atlas-<name>_desc-<measure>_connmatrix.tsv
 
 One output file is produced for each unique combination of atlas, workflow,
 scalar, and any other BIDS entities — with subject and session becoming row

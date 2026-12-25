@@ -301,7 +301,7 @@ class TestCliGroup:
 
 def _atlas_subdir(root: Path, data_type: str = "diffmap") -> Path:
     """Return the atlas-TestAtlas5 output subdirectory."""
-    return root / "group" / "atlas-TestAtlas5"
+    return root / "group" / "dwi" / "atlas-TestAtlas5"
 
 
 class TestAggregateCommand:
@@ -346,7 +346,7 @@ class TestAggregateCommand:
         out = tmp_path / "mygroup"
         result = runner.invoke(main, ["aggregate", str(root), "--output-dir", str(out)])
         assert result.exit_code == 0
-        atlas_dir = out / "atlas-TestAtlas5"
+        atlas_dir = out / "dwi" / "atlas-TestAtlas5"
         assert len(list(atlas_dir.glob("*_diffmap.tsv"))) == 2
 
     def test_output_filename_contains_entities(self, qsiparc_output_tree):
